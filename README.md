@@ -1,5 +1,7 @@
 # Add-VBRGatewayToObjectRepos
 
+![VBR Object Storage Gateway Manager](docs/images/banner.jpg)
+
 PowerShell script for **Veeam Backup & Replication 13.x** that adds an additional gateway server to many object storage repositories at once, without touching the existing gateway servers.
 
 ## Why
@@ -105,6 +107,20 @@ Gateway matrix (host names sorted, X = gateway active on repository):
   V1: 31 repos (see plan CSV)
   V2: obj-repo-09, obj-repo-10, obj-repo-11
 ```
+
+## Screenshots from a production run
+
+36 S3 compatible repositories in two SOBRs, 9 existing gateways each, one new Linux gateway added. Two repositories in Direct mode were skipped. Host and repository names are blurred.
+
+The screenshots were taken with an earlier German-language build of the script. Steps, checks and output layout are the same as in the current English version.
+
+**Steps 1 to 3:** gateway validation, repository scan and plan per repository
+
+![Plan per repository](docs/images/run-plan.png)
+
+**Summary, gateway matrix and apply:** pilot repository first, then the remaining 33
+
+![Gateway matrix and apply with pilot](docs/images/run-matrix-apply.png)
 
 ## What about the SOBR?
 
