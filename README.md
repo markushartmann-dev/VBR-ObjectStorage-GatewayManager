@@ -36,6 +36,7 @@ This script reads the current list per repository, appends the new server and wr
 ## Requirements
 
 - Veeam Backup & Replication 13.x (tested with 13.2)
+- PowerShell version 7.6.3 or newer
 - Run on the VBR server (connects to `localhost` if no session exists)
 - The new gateway server is already added under *Managed Servers*
 - Repositories in **Gateway** connection mode. Repositories in Direct mode are skipped.
@@ -142,7 +143,7 @@ The script does **not** check:
 - certificate trust for the object storage endpoints on the new gateway
 - whether the new gateway has the same hardening/role as the existing ones
 
-Run it outside the backup window. The script lists running sessions before asking for confirmation.
+Create a configuration backup first and run it outside the backup window. The script lists running sessions before asking for confirmation.
 
 ## Disclaimer
 
